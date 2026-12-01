@@ -1,0 +1,9 @@
+# Desarrollo local en Docker. Solo escucha en 127.0.0.1. Guía: LOCAL.md
+name: dev-sledevelopers-landing
+services:
+  app:
+    profiles: [app]
+    build: { context: .., dockerfile: dev/Dockerfile }
+    command: npm run dev -- --host 0.0.0.0 --port 4321
+    env_file: local.env
+    ports: ["127.0.0.1:4146:4321"]
